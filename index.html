@@ -58,6 +58,173 @@
         .feature-card { background: white; padding: 30px; text-align: center; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
         .feature-card i { font-size: 40px; color: var(--primary); margin-bottom: 15px; }
 
+
+        /* Sản phẩm nổi bật trên trang chủ */
+        .home-products { padding: 90px 8%; }
+        .home-product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+        .home-product-card { background: #fff; border: 1px solid #eee4dc; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.06); transition: .25s; }
+        .home-product-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.12); }
+        .home-product-card img { display: block; width: 100%; height: 220px; object-fit: cover; background: #f4eee8; }
+        .home-product-info { padding: 18px; }
+        .home-product-info h3 { font-size: 17px; line-height: 1.45; min-height: 48px; color: var(--secondary); margin-bottom: 8px; }
+        .home-product-category { color: #7b6b61; font-size: 13px; margin-bottom: 10px; }
+        .home-product-price { color: var(--primary); font-weight: 800; font-size: 19px; margin-bottom: 14px; }
+        .home-product-link { display: inline-block; background: var(--primary); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 24px; font-size: 13px; font-weight: 700; }
+        .home-product-message { grid-column: 1 / -1; text-align: center; padding: 28px; color: #75675e; background: #fff; border-radius: 12px; }
+        .home-products-action { text-align: center; margin-top: 35px; }
+        
+/* Sản phẩm nổi bật trên trang chủ */
+.home-products {
+    padding: 90px 8%;
+}
+
+.home-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.home-product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #eee4dc;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.home-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .12);
+}
+
+.home-product-card > a:first-child {
+    display: block;
+    flex-shrink: 0;
+}
+
+.home-product-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    padding: 8px;
+    background: #fff;
+}
+
+.home-product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.home-product-info h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    height: 76px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    color: var(--secondary);
+    margin: 0 0 10px;
+}
+
+.home-product-category {
+    color: #7b6b61;
+    font-size: 13px;
+    min-height: 20px;
+    margin-bottom: 10px;
+}
+
+.home-product-price {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 19px;
+    min-height: 29px;
+    margin-bottom: 16px;
+}
+
+.home-product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: auto;
+}
+
+.home-product-link,
+.home-add-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--primary);
+    border-radius: 24px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background .2s;
+}
+
+.home-product-link:hover,
+.home-add-cart:hover {
+    background: var(--secondary);
+    color: #fff;
+}
+
+.home-add-cart {
+    background: #fff;
+    color: var(--primary);
+}
+
+.home-product-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 28px;
+    color: #75675e;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.home-products-action {
+    text-align: center;
+    margin-top: 35px;
+}
+
+@media (max-width: 1000px) {
+    .home-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .home-products {
+        padding: 60px 5%;
+    }
+
+    .home-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-product-card img {
+        height: 250px;
+    }
+}
+
+
         /* Contact Section */
         .section-padding { padding: 100px 8%; }
         .section-header { text-align: center; margin-bottom: 60px; }
@@ -170,6 +337,11 @@
             .contact-container { grid-template-columns: 1fr; }
             .features { grid-template-columns: 1fr; margin-top: 20px; }
         }
+        .home-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
     </style>
 </head>
 <body>
@@ -179,9 +351,16 @@
         <nav class="main-nav">
             <ul>
                 <li><a href="index.html" style="color: var(--primary);">Trang Chủ</a></li>
-                <li><a href="san-pham.html">Bộ Sưu Tập</a></li>
+                <a href="san-pham.html">Bộ Sưu Tập</a></li>
                 <li><a href="gioi-thieu.html">Làng Nghề&Nghệ nhân</a></li>
                 <li><a href="#contact-section">Liên Hệ</a></li>
+                <li>
+                    <a href="checkout.html" class="nav-cart" aria-label="Giỏ hàng">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Giỏ hàng</span>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
                 <li id="userAuthSection">
                     <a href="login.html" class="btn-auth">ĐĂNG NHẬP</a>
                 </li>
@@ -210,6 +389,21 @@
         <div class="feature-card"><i class="fas fa-shipping-fast"></i><h3>Vận Chuyển An Toàn</h3><p>Giao hàng tận tay toàn quốc</p></div>
     </section>
 
+
+    <section class="home-products" id="home-products">
+        <div class="section-header">
+            <h2>Sản Phẩm Nổi Bật</h2>
+            <p>Khám phá những tác phẩm thủ công tinh hoa từ các làng nghề Việt Nam</p>
+            <div></div>
+        </div>
+        <div id="homeProductGrid" class="home-product-grid" aria-live="polite">
+            <div class="home-product-message">Đang tải sản phẩm...</div>
+        </div>
+        <div class="home-products-action">
+            <a href="san-pham.html" class="btn-main">XEM TẤT CẢ SẢN PHẨM</a>
+        </div>
+    </section>
+
     <section id="contact-section" class="section-padding">
         <div class="section-header">
             <h2>Kết Nối Với Chúng Tôi</h2>
@@ -221,11 +415,11 @@
             <div class="contact-info">
                 <h3>Thông Tin Liên Hệ</h3>
                 <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><p><strong>Địa chỉ:</strong></p><p>Làng Nghề Bát Tràng, Gia Lâm, Hà Nội</p></div></div>
-                <div class="info-item"><i class="fas fa-phone-alt"></i><div><p><strong>Hotline:</strong></p><p>0366388104</p></div></div>
+                <div class="info-item"><i class="fas fa-phone-alt"></i><div><p><strong>Hotline:</strong></p><p>0386353789</p></div></div>
             </div>
 
             <div class="contact-form">
-    <h3>Đăng Ký Thành Viên</h3>
+    <h3>Đăng Ký Tư Vấn</h3>
     <form id="memberForm">
         <div class="form-group">
             <label>Họ và tên</label>
@@ -414,5 +608,211 @@ memberForm.onsubmit = function(e) {
         }, 600);
     };
 </script>
+
+<script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const productFirebaseConfig = {
+        apiKey: "AIzaSyBV4hjn3oiT9TEUzldKOloJ-W2nmNTcuRo",
+        authDomain: "thucongviet-system.firebaseapp.com",
+        databaseURL: "https://thucongviet-system-default-rtdb.firebaseio.com",
+        projectId: "thucongviet-system",
+        storageBucket: "thucongviet-system.firebasestorage.app",
+        messagingSenderId: "107022520550",
+        appId: "1:107022520550:web:63249a3f68535241612b27"
+    };
+    // Tái sử dụng Firebase app nếu module ở phần liên hệ đã khởi tạo trước đó.
+    const productApp = getApps().length ? getApp() : initializeApp(productFirebaseConfig);
+    const productDb = getDatabase(productApp);
+    const productGrid = document.getElementById('homeProductGrid');
+    const formatProductPrice = value => new Intl.NumberFormat('vi-VN').format(Number(value) || 0) + '₫';
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    
+onValue(ref(productDb, 'products'), snapshot => {
+    const products = [];
+
+    snapshot.forEach(child => {
+        products.push({
+            id: child.key,
+            ...child.val()
+        });
+    });
+
+    console.log('Tổng số sản phẩm:', products.length);
+
+    if (!products.length) {
+        productGrid.innerHTML = `
+            <div class="home-product-message">
+                Hiện chưa có sản phẩm. Vui lòng quay lại sau.
+            </div>`;
+        return;
+    }
+
+    productGrid.innerHTML = products.slice(0, 8).map(product => {
+        const name = product.info1 || product.name || 'Sản phẩm thủ công';
+        const rawPrice = product.info2 ?? product.price ?? 0;
+        const price = Number(rawPrice) *
+            (1 - (Number(product.sale) || 0) / 100);
+        const image = product.img || product.image || 'images/logo.png';
+        const category = product.category || 'Thủ công mỹ nghệ';
+
+        return `
+            <article class="home-product-card">
+                <a href="san-pham.html"
+                   aria-label="Xem ${escapeHtml(name)}">
+                    <img
+                        src="${escapeHtml(image)}"
+                        alt="${escapeHtml(name)}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='images/logo.png'">
+                </a>
+
+                <div class="home-product-info">
+                    <h3 title="${escapeHtml(name)}">
+                        ${escapeHtml(name)}
+                    </h3>
+
+                    <div class="home-product-category">
+                        ${escapeHtml(category)}
+                    </div>
+
+                    <div class="home-product-price">
+                        ${formatProductPrice(price)}
+                    </div>
+
+                    <div class="home-product-actions">
+                        <button
+                            type="button"
+                            class="home-add-cart"
+                            data-id="${escapeHtml(product.id)}">
+                            <i class="fas fa-cart-plus"></i>
+                            Thêm vào giỏ
+                        </button>
+
+                        <a class="home-product-link" href="san-pham.html">
+                            Xem sản phẩm
+                        </a>
+                    </div>
+                </div>
+            </article>`;
+    }).join('');
+
+    // Gắn sự kiện thêm sản phẩm vào giỏ hàng
+    productGrid.querySelectorAll('.home-add-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const productId = button.dataset.id;
+            const product = products.find(
+                item => String(item.id) === String(productId)
+            );
+
+            if (!product) {
+                alert('Không tìm thấy sản phẩm.');
+                return;
+            }
+
+            const name = product.info1 || product.name || 'Sản phẩm thủ công';
+            const rawPrice = product.info2 ?? product.price ?? 0;
+            const price = Number(rawPrice) *
+                (1 - (Number(product.sale) || 0) / 100);
+            const image = product.img || product.image || 'images/logo.png';
+
+            let cart;
+
+            try {
+                cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                if (!Array.isArray(cart)) cart = [];
+            } catch (error) {
+                cart = [];
+            }
+
+            const existing = cart.find(
+                item => String(item.id) === String(productId)
+            );
+
+            if (existing) {
+                existing.quantity = (Number(existing.quantity) || 0) + 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Đã thêm vào giỏ';
+            button.style.background = '#27864a';
+            button.style.color = '#fff';
+
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = '';
+                button.style.color = '';
+            }, 1200);
+        });
+    });
+
+}, error => {
+    console.error('Không thể tải sản phẩm trang chủ:', error);
+
+    productGrid.innerHTML = `
+        <div class="home-product-message">
+            Không tải được sản phẩm. Vui lòng thử lại sau.
+        </div>`;
+});
+
+function updateCartCount() {
+    const badge = document.getElementById('cartCount');
+    if (!badge) return;
+
+    let cart = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    } catch (error) {
+        cart = [];
+    }
+
+    // Hỗ trợ cả danh sách sản phẩm và cấu trúc giỏ hàng có bọc dữ liệu
+    if (!Array.isArray(cart)) {
+        cart = cart.items || cart.products || [];
+    }
+
+    const count = cart.reduce((total, item) => {
+        const quantity = Number(
+            item.quantity ?? item.qty ?? item.so_luong ?? 1
+        );
+
+        return total + (
+            Number.isFinite(quantity) && quantity > 0
+                ? quantity
+                : 0
+        );
+    }, 0);
+
+    badge.textContent = count;
+    badge.style.display = 'inline-flex';
+}
+
+// Cập nhật khi mở trang
+document.addEventListener('DOMContentLoaded', updateCartCount);
+
+// Cập nhật khi giỏ hàng thay đổi ở tab trình duyệt khác
+window.addEventListener('storage', event => {
+    if (event.key === 'cart') {
+        updateCartCount();
+    }
+});
+
+</script>
+
 </body>
 </html>
